@@ -9,10 +9,30 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="ClickableTransparentOverlay" Version="11.1.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Silk.NET" Version="2.23.0" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\MyPetFriend.Domain\MyPetFriend.Domain.csproj" />
+    <ProjectReference Include="..\MyPetFriend.Service\MyPetFriend.Service.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Assets\Lulu\LuluIdle.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Lulu\LuluSit.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Lulu\LuluWalk.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Lulu\Manifest.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Icon\Icon.ico">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

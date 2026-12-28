@@ -1,0 +1,50 @@
+﻿{
+  "petName": "Lulu",
+  "speaks": [
+    "Olá, eu sou a Lulu, a sua nova amiga virtual! Estou aqui para te fazer companhia e trazer alegria ao seu dia. Vamos brincar e explorar juntos!",
+  ],
+  "sprites": [
+    {
+      "state": "Idle",
+      "sheet": "LuluIdle.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frameCount": 13,
+      "frameDuration": 70,
+      "limitMin": 5,
+      "limitMax": 10,
+      "pivot": {
+        "x": 64,
+        "y": 102
+      }
+    },
+    {
+      "state": "Walk",
+      "sheet": "LuluWalk.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frameCount": 9,
+      "frameDuration": 100,
+      "limitMin": 10,
+      "limitMax": 15,
+      "pivot": {
+        "x": 64,
+        "y": 102
+      }
+    },
+    {
+      "state": "Sit",
+      "sheet": "LuluSit.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frameCount": 8,
+      "frameDuration": 100,
+      "limitMin": 5,
+      "limitMax": 8,
+      "pivot": {
+        "x": 64,
+        "y": 102
+      }
+    }
+  ]
+}
