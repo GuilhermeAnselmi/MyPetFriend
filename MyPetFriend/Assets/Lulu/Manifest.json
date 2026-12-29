@@ -1,39 +1,42 @@
 ﻿{
   "petName": "Lulu",
   "speaks": [
-    "Olá, eu sou a Lulu, a sua nova amiga virtual! Estou aqui para te fazer companhia e trazer alegria ao seu dia. Vamos brincar e explorar juntos!",
+    "Olá, eu sou a Lulu, a sua amiga virtual! Estou aqui para te fazer companhia e trazer alegria ao seu dia. Vamos brincar e explorar juntos!",
   ],
   "sprites": [
     {
-      "state": "Idle",
+      "state": "idle", // Default and Required
       "sheet": "LuluIdle.png",
       "frameWidth": 128,
       "frameHeight": 128,
       "frameCount": 13,
       "frameDuration": 70,
-      "limitMin": 5,
-      "limitMax": 10,
+      "limitMin": 5, // Minimum time this state
+      "limitMax": 10, // Maximum time this state
       "pivot": {
         "x": 64,
         "y": 102
       }
+      // Idle is not especified Recurrence Percentage
     },
     {
-      "state": "Walk",
+      "state": "walk",
       "sheet": "LuluWalk.png",
       "frameWidth": 128,
       "frameHeight": 128,
       "frameCount": 9,
       "frameDuration": 100,
       "limitMin": 10,
-      "limitMax": 15,
+      "limitMax": 25,
+      "speed": 60, // Pixel Per Seconds
       "pivot": {
         "x": 64,
         "y": 102
-      }
+      },
+      "recurrencePercentage": 0.7 // Percentage of recurrence for this state to be selected when changing states
     },
     {
-      "state": "Sit",
+      "state": "sit",
       "sheet": "LuluSit.png",
       "frameWidth": 128,
       "frameHeight": 128,
@@ -44,7 +47,8 @@
       "pivot": {
         "x": 64,
         "y": 102
-      }
+      },
+      "recurrencePercentage": 0.3
     }
   ]
 }

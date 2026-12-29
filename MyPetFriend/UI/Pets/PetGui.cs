@@ -21,7 +21,7 @@ namespace MyPetFriend.UI.Pets
         private float _timeState = 0f;
         private float _stateLimit = 5f;
 
-        private int _horizontal = 0;
+        private float _horizontal = 0;
 
         public PetGui(IPetsService petsService) : base(
             Screen.PrimaryScreen!.Bounds.Width,
@@ -73,10 +73,6 @@ namespace MyPetFriend.UI.Pets
             {
                 _timeState = 0f;
 
-                var states = _pet.Sprites
-                    .Where(x => x.State != _pet.CurrentSprite.State)
-                    .Select(x => x.State);
-
                 if (_pet.CurrentSprite.State != "idle")
                 {
                     _pet.CurrentSprite = _pet.Sprites.First(x => x.State == "idle");
@@ -84,20 +80,95 @@ namespace MyPetFriend.UI.Pets
                     return;
                 }
 
-                var rand = new Random().NextInteger(0, states.Count());
+                //var states = _pet.Sprites
+                //    .Where(x => x.State != _pet.CurrentSprite.State)
+                //    .Select(x => (State: x.State, RP: x.RecurrencePercentage))
+                //    .OrderBy(x => x.RP)
+                //    .ToList();
 
-                _pet.CurrentSprite = _pet.Sprites.First(x => x.State == states.ElementAt(rand));
-                _stateLimit = new Random().NextInteger(_pet.CurrentSprite.LimitMin, _pet.CurrentSprite.LimitMax + 1);
+                //var walkState = states.FirstOrDefault(x => x == "walk");
+
+                //if (walkState != null)
+                //    states.Add(walkState);
+
+                var states = _pet.Sprites
+                    .Where(x => x.State != _pet.CurrentSprite.State)
+                    .ToList();
+
+                // Recurrence Percentage
+                var sprite = PickByRecurrence(states);
+
+                _pet.CurrentSprite = _pet.Sprites.First(x => x.State == sprite.State);
+                _stateLimit = Random.Shared.Next(_pet.CurrentSprite.LimitMin, _pet.CurrentSprite.LimitMax + 1);
+
+                //var rand = Random.Shared.Next(0, states.Count());
+
+                //_pet.CurrentSprite = _pet.Sprites.First(x => x.State == states.ElementAt(rand));
+                //_stateLimit = Random.Shared.Next(_pet.CurrentSprite.LimitMin, _pet.CurrentSprite.LimitMax + 1);
             }
         }
 
-        public void MovePet()
+        private static SpriteData PickByRecurrence(List<SpriteData> sprites)
+        {
+            var total = 0f;
+            SpriteData? lastPositive = null;
+
+            foreach (var sprite in sprites)
+            {
+                if (sprite.RecurrencePercentage > 0f)
+                {
+                    total += sprite.RecurrencePercentage;
+                    lastPositive = sprite;
+                }
+            }
+
+            if (total <= 0f || lastPositive is null)
+                return sprites[Random.Shared.Next(sprites.Count)];
+
+            var rand = Random.Shared.NextSingle() * total;
+            var acc = 0f;
+
+            foreach (var sprite in sprites)
+            {
+                if (sprite.RecurrencePercentage <= 0f)
+                    continue;
+
+                acc += sprite.RecurrencePercentage;
+                if (rand < acc)
+                    return sprite;
+            }
+
+            return lastPositive;
+        }
+
+        private void MovePet()
         {
             var current = _pet.CurrentSprite;
 
             if (_pet.SpriteDirection == SpriteDirectionEnum.None)
                 return;
 
+            int horizontalDirection = 0;
+
+            if (_pet.SpriteDirection == SpriteDirectionEnum.Left)
+                horizontalDirection = -1;
+            else if (_pet.SpriteDirection == SpriteDirectionEnum.Right)
+                horizontalDirection = 1;
+
+            _horizontal += horizontalDirection * current.Speed * _deltaTime;
+
+            var vp = ImGui.GetMainViewport();
+
+            if (_horizontal < 0)
+            {
+                _horizontal = 0;
+                _pet.SpriteDirection = SpriteDirectionEnum.Right;
+            }
+            else if (_horizontal >= vp.WorkSize.X - current.FrameWidth)
+            {
+                _horizontal = vp.WorkSize.X - current.FrameWidth;
+                _pet.SpriteDirection = SpriteDirectionEnum.Left;
+            }
 
         }
 
@@ -109,15 +180,17 @@ namespace MyPetFriend.UI.Pets
             var u0 = _frame / (float)current.FrameCount;
             var u1 = (_frame + 1) / (float)current.FrameCount;
 
-            var uv0 = new Vector2(u0, 0);
-            var uv1 = new Vector2(u1, 1);
+            var flip = _pet.SpriteDirection == SpriteDirectionEnum.Right;
+            var uv0 = new Vector2(flip ? u1 : u0, 0);
+            var uv1 = new Vector2(flip ? u0 : u1, 1);
 
             var vp = ImGui.GetMainViewport();
             var groundY = vp.WorkSize.Y - 150;
             var position = new Vector2(_horizontal, groundY);
+            var petSize = new Vector2(current.FrameHeight, current.FrameWidth);
 
             AddOrGetImagePointer(path, false, out var texture, out _, out _);
-            ImGui.GetBackgroundDrawList().AddImage(texture, position, position + new Vector2(current.FrameHeight, current.FrameWidth), uv0, uv1);
+            ImGui.GetBackgroundDrawList().AddImage(texture, position, position + petSize, uv0, uv1);
         }
     }
 }

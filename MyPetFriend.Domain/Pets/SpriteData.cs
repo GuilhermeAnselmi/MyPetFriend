@@ -12,7 +12,9 @@ namespace MyPetFriend.Domain.Pets
         public int FrameDuration { get; set; }
         public int LimitMin { get; set; }
         public int LimitMax { get; set; }
+        public int Speed { get; set; }
         public Vector2 Pivot { get; set; }
+        public float RecurrencePercentage { get; set; }
 
         private string _state = string.Empty;
 
