@@ -1,20 +1,20 @@
-﻿using ClickableTransparentOverlay;
-using ImGuiNET;
+﻿using ImGuiNET;
 using MyPetFriend.Domain.Interfaces.Services.Pets;
 using MyPetFriend.Domain.Interfaces.Services.Window;
+using MyPetFriend.Domain.Interfaces.UI;
 using MyPetFriend.Domain.Pets;
 using MyPetFriend.Domain.Pets.Enums;
+using MyPetFriend.Service.Services.Pets;
 using MyPetFriend.Service.Services.Window;
 using System.Numerics;
 
-namespace MyPetFriend.UI.Pets
+namespace MyPetFriend.UI.GUI.Pets
 {
-    internal sealed class PetGui : Overlay
+    internal sealed class PetGui
     {
-        private volatile bool _closeRequested;
-
         private readonly IPetsService _petsService;
         private readonly IWindowService _windowService;
+        private IRendererContext _renderer;
 
         private PetModel _pet;
 
@@ -28,9 +28,7 @@ namespace MyPetFriend.UI.Pets
 
         private float _horizontal = 0;
 
-        public PetGui(IPetsService petsService, IWindowService windowService) : base(
-            Screen.PrimaryScreen!.Bounds.Width,
-            Screen.PrimaryScreen!.Bounds.Height)
+        public PetGui(IPetsService petsService, IWindowService windowService)
         {
             _petsService = petsService;
             _windowService = windowService;
@@ -39,35 +37,13 @@ namespace MyPetFriend.UI.Pets
             _petsService.LoadPet(pets.Last());
         }
 
-        protected override Task PostInitialized()
+        public void Update(IRendererContext renderer)
         {
-#if !DEBUG
-            _windowService.HideFromTaskbar(window.Handle);
-#endif
-            _windowService.DefineTopMost(window.Handle, false);
-
-            return base.PostInitialized();
-        }
-
-        public void RequestClose() => _closeRequested = true;
-
-        protected override void Render()
-        {
-            if (_closeRequested)
-            {
-                Close();
-                return;
-            }
-
+            _renderer = renderer;
             _pet = _petsService.Pet;
 
             _deltaTime = ImGui.GetIO().DeltaTime;
 
-            Update();
-        }
-
-        private void Update()
-        {
             // Logic
             UpdateFrames();
             UpdateState();
@@ -196,7 +172,7 @@ namespace MyPetFriend.UI.Pets
             var position = new Vector2(_horizontal, groundY);
             var petSize = new Vector2(current.FrameWidth, current.FrameHeight);
 
-            AddOrGetImagePointer(path, false, out var texture, out _, out _);
+            _renderer.AddOrGetImagePointer(path, false, out var texture, out _, out _);
             ImGui.GetBackgroundDrawList().AddImage(texture, position, position + petSize, uv0, uv1);
         }
     }

@@ -1,53 +1,43 @@
 ﻿using ClickableTransparentOverlay;
-using ImGuiNET;
-using Silk.NET.Windowing;
+using MyPetFriend.Domain.Interfaces.UI;
+using MyPetFriend.UI.GUI.Pets;
 
 namespace MyPetFriend.UI.GUI
 {
-    internal sealed class MainGui : Overlay
+    internal sealed class MainGui : Overlay, IRendererContext
     {
-        public MainGui()
-        {
+        private volatile bool _closeRequested;
 
+        private readonly PetGui _petGui;
+
+        public MainGui(PetGui petGui) : base(
+            Screen.PrimaryScreen!.Bounds.Width,
+            Screen.PrimaryScreen!.Bounds.Height)
+        {
+            _petGui = petGui;
         }
 
         protected override Task PostInitialized()
         {
-            var options = WindowOptions.Default with
-            {
-                IsVisible = false,
-                API = GraphicsAPI.None
-            };
-
-            using var window = Window.Create(options);
-            window.Initialize();
-
-            var mainMonitor = Silk.NET.Windowing.Monitor.GetMainMonitor(window);
-
-            Size = new Size(mainMonitor.Bounds.Size.X, mainMonitor.Bounds.Size.Y);
-            Position = new Point(0, 0);
-            FPSLimit = 60;
+#if !DEBUG
+            _windowService.HideFromTaskbar(window.Handle);
+            _windowService.DefineTopMost(window.Handle, false);
+#endif
 
             return base.PostInitialized();
         }
 
+        public void RequestClose() => _closeRequested = true;
+
         protected override void Render()
         {
-            if (ImGui.BeginMainMenuBar())
+            if (_closeRequested)
             {
-                if (ImGui.BeginMenu("App"))
-                {
-                    if (ImGui.MenuItem("Close"))
-                    {
-                        Environment.Exit(0);
-                    }
-
-                    ImGui.EndMenu();
-                }
-
-
-                ImGui.EndMainMenuBar();
+                Close();
+                return;
             }
+
+            _petGui.Update(this);
         }
     }
 }

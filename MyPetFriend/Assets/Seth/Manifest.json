@@ -14,8 +14,8 @@
       "limitMin": 5, // Minimum time this state
       "limitMax": 10, // Maximum time this state
       "pivot": {
-        "x": 64,
-        "y": 116
+        "x": 41,
+        "y": 72
       }
       // Idle is not especified Recurrence Percentage
     },
@@ -30,14 +30,14 @@
       "limitMax": 25,
       "speed": 60, // Pixel Per Seconds
       "pivot": {
-        "x": 64,
-        "y": 116
+        "x": 41,
+        "y": 72
       },
-      "recurrencePercentage": 0.7 // Percentage of recurrence for this state to be selected when changing states
+      "recurrencePercentage": 0.6 // Percentage of recurrence for this state to be selected when changing states
     },
     {
-      "state": "sit",
-      "sheet": "SethSit.png",
+      "state": "kick",
+      "sheet": "SethKick.png",
       "frameWidth": 128,
       "frameHeight": 128,
       "frameCount": 8,
@@ -45,10 +45,10 @@
       "limitMin": 5,
       "limitMax": 8,
       "pivot": {
-        "x": 64,
-        "y": 116
+        "x": 41,
+        "y": 72
       },
-      "recurrencePercentage": 0.3
+      "recurrencePercentage": 0.4
     }
   ]
 }

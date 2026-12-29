@@ -1,14 +1,13 @@
 ﻿using Microsoft.Extensions.Hosting;
 using MyPetFriend.UI.GUI;
-using MyPetFriend.UI.Pets;
 
 namespace MyPetFriend.Service.Background
 {
     internal sealed class GuiBackground : BackgroundService
     {
-        private readonly PetGui _petGui;
+        private readonly MainGui _petGui;
 
-        public GuiBackground(MainGui mainGui, PetGui petGui)
+        public GuiBackground(MainGui mainGui, MainGui petGui)
         {
             _petGui = petGui;
         }

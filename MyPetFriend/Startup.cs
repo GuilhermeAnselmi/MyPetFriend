@@ -9,7 +9,8 @@ using MyPetFriend.Service.Services.Pets;
 using MyPetFriend.Service.Services.Window;
 using MyPetFriend.UI;
 using MyPetFriend.UI.GUI;
-using MyPetFriend.UI.Pets;
+using MyPetFriend.UI.GUI;
+using MyPetFriend.UI.GUI.Pets;
 
 namespace MyPetFriend
 {
@@ -23,7 +24,7 @@ namespace MyPetFriend
 
                 services.AddHostedService<GuiBackground>();
 
-                services.ConfigurePetGui();
+                services.ConfigureGui();
                 services.ConfigureServices();
                 services.ConfigureInfrastructure();
             });
@@ -31,7 +32,7 @@ namespace MyPetFriend
             return hostBuilder;
         }
 
-        private static void ConfigurePetGui(this IServiceCollection services)
+        private static void ConfigureGui(this IServiceCollection services)
         {
             services.AddSingleton<MainGui>();
             services.AddSingleton<PetGui>();

@@ -40,7 +40,7 @@
     <None Update="Assets\Seth\SethIdle.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Assets\Seth\SethSit.png">
+    <None Update="Assets\Seth\SethKick.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Assets\Seth\SethWalk.png">
