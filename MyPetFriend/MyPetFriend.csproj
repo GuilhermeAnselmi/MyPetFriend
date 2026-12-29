@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MyPetFriend.Domain\MyPetFriend.Domain.csproj" />
+    <ProjectReference Include="..\MyPetFriend.Infrastructure\MyPetFriend.Infrastructure.csproj" />
     <ProjectReference Include="..\MyPetFriend.Service\MyPetFriend.Service.csproj" />
   </ItemGroup>
 

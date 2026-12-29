@@ -1,8 +1,12 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using MyPetFriend.Domain.Interfaces.External;
 using MyPetFriend.Domain.Interfaces.Services.Pets;
+using MyPetFriend.Domain.Interfaces.Services.Window;
+using MyPetFriend.Infrastructure.External;
 using MyPetFriend.Service.Background;
 using MyPetFriend.Service.Services.Pets;
+using MyPetFriend.Service.Services.Window;
 using MyPetFriend.UI;
 using MyPetFriend.UI.GUI;
 using MyPetFriend.UI.Pets;
@@ -21,6 +25,7 @@ namespace MyPetFriend
 
                 services.ConfigurePetGui();
                 services.ConfigureServices();
+                services.ConfigureInfrastructure();
             });
 
             return hostBuilder;
@@ -39,6 +44,12 @@ namespace MyPetFriend
                 var petsPath = Path.Combine(AppContext.BaseDirectory, "Assets");
                 return new PetsService(petsPath);
             });
+            services.AddSingleton<IWindowService, WindowService>();
+        }
+
+        private static void ConfigureInfrastructure(this IServiceCollection services)
+        {
+            services.AddSingleton<IWindowed, Windowed>();
         }
     }
 }

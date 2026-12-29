@@ -1,8 +1,10 @@
 ﻿using ClickableTransparentOverlay;
 using ImGuiNET;
 using MyPetFriend.Domain.Interfaces.Services.Pets;
+using MyPetFriend.Domain.Interfaces.Services.Window;
 using MyPetFriend.Domain.Pets;
 using MyPetFriend.Domain.Pets.Enums;
+using MyPetFriend.Service.Services.Window;
 using System.Numerics;
 
 namespace MyPetFriend.UI.Pets
@@ -10,6 +12,7 @@ namespace MyPetFriend.UI.Pets
     internal sealed class PetGui : Overlay
     {
         private readonly IPetsService _petsService;
+        private readonly IWindowService _windowService;
 
         private PetModel _pet;
 
@@ -23,14 +26,22 @@ namespace MyPetFriend.UI.Pets
 
         private float _horizontal = 0;
 
-        public PetGui(IPetsService petsService) : base(
+        public PetGui(IPetsService petsService, IWindowService windowService) : base(
             Screen.PrimaryScreen!.Bounds.Width,
             Screen.PrimaryScreen!.Bounds.Height)
         {
             _petsService = petsService;
+            _windowService = windowService;
 
             var pets = _petsService.GetPets();
             _petsService.LoadPet(pets.FirstOrDefault());
+        }
+
+        protected override Task PostInitialized()
+        {
+            _windowService.DefineTopMost(window.Handle, false);
+
+            return base.PostInitialized();
         }
 
         protected override void Render()

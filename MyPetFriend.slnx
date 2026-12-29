@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="MyPetFriend.Domain/MyPetFriend.Domain.csproj" Id="d3dc27dd-7b9d-46e9-80c1-5cb6f95b28f1" />
+  <Project Path="MyPetFriend.Infrastructure/MyPetFriend.Infrastructure.csproj" Id="35a2c696-26d7-4b41-97a3-0eb6dd0fe05c" />
   <Project Path="MyPetFriend.Service/MyPetFriend.Service.csproj" Id="361c892f-a018-49a1-8607-a51bb6684e9b" />
   <Project Path="MyPetFriend/MyPetFriend.csproj" />
 </Solution>
