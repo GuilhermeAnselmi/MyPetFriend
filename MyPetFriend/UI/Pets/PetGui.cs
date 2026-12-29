@@ -4,6 +4,7 @@ using MyPetFriend.Domain.Interfaces.Services.Pets;
 using MyPetFriend.Domain.Interfaces.Services.Window;
 using MyPetFriend.Domain.Pets;
 using MyPetFriend.Domain.Pets.Enums;
+using MyPetFriend.Service.Services.Window;
 using System.Numerics;
 
 namespace MyPetFriend.UI.Pets
@@ -38,6 +39,7 @@ namespace MyPetFriend.UI.Pets
 
         protected override Task PostInitialized()
         {
+            _windowService.HideFromTaskbar(window.Handle);
             _windowService.DefineTopMost(window.Handle, false);
 
             return base.PostInitialized();

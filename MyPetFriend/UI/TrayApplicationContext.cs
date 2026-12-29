@@ -25,7 +25,8 @@
         {
             _notifyIcon.Visible = false;
             _notifyIcon.Dispose();
-            Application.Exit();
+            Application.ExitThread();
+            //Environment.Exit(0);
         }
     }
 }

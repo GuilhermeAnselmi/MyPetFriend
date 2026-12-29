@@ -13,5 +13,7 @@ namespace MyPetFriend.Service.Services.Window
         }
 
         public void DefineTopMost(nint handle, bool topMost) => _windowed.SetTopMost(handle, topMost);
+
+        public void HideFromTaskbar(nint handle) => _windowed.HideFromTaskbar(handle);
     }
 }
