@@ -4,7 +4,6 @@ using MyPetFriend.Domain.Interfaces.Services.Pets;
 using MyPetFriend.Domain.Interfaces.Services.Window;
 using MyPetFriend.Domain.Pets;
 using MyPetFriend.Domain.Pets.Enums;
-using MyPetFriend.Service.Services.Window;
 using System.Numerics;
 
 namespace MyPetFriend.UI.Pets
