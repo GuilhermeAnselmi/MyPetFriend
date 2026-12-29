@@ -11,6 +11,8 @@ namespace MyPetFriend.UI.Pets
 {
     internal sealed class PetGui : Overlay
     {
+        private volatile bool _closeRequested;
+
         private readonly IPetsService _petsService;
         private readonly IWindowService _windowService;
 
@@ -34,19 +36,29 @@ namespace MyPetFriend.UI.Pets
             _windowService = windowService;
 
             var pets = _petsService.GetPets();
-            _petsService.LoadPet(pets.FirstOrDefault());
+            _petsService.LoadPet(pets.Last());
         }
 
         protected override Task PostInitialized()
         {
+#if !DEBUG
             _windowService.HideFromTaskbar(window.Handle);
+#endif
             _windowService.DefineTopMost(window.Handle, false);
 
             return base.PostInitialized();
         }
 
+        public void RequestClose() => _closeRequested = true;
+
         protected override void Render()
         {
+            if (_closeRequested)
+            {
+                Close();
+                return;
+            }
+
             _pet = _petsService.Pet;
 
             _deltaTime = ImGui.GetIO().DeltaTime;
@@ -92,31 +104,14 @@ namespace MyPetFriend.UI.Pets
                     return;
                 }
 
-                //var states = _pet.Sprites
-                //    .Where(x => x.State != _pet.CurrentSprite.State)
-                //    .Select(x => (State: x.State, RP: x.RecurrencePercentage))
-                //    .OrderBy(x => x.RP)
-                //    .ToList();
-
-                //var walkState = states.FirstOrDefault(x => x == "walk");
-
-                //if (walkState != null)
-                //    states.Add(walkState);
-
                 var states = _pet.Sprites
                     .Where(x => x.State != _pet.CurrentSprite.State)
                     .ToList();
 
-                // Recurrence Percentage
                 var sprite = PickByRecurrence(states);
 
                 _pet.CurrentSprite = _pet.Sprites.First(x => x.State == sprite.State);
                 _stateLimit = Random.Shared.Next(_pet.CurrentSprite.LimitMin, _pet.CurrentSprite.LimitMax + 1);
-
-                //var rand = Random.Shared.Next(0, states.Count());
-
-                //_pet.CurrentSprite = _pet.Sprites.First(x => x.State == states.ElementAt(rand));
-                //_stateLimit = Random.Shared.Next(_pet.CurrentSprite.LimitMin, _pet.CurrentSprite.LimitMax + 1);
             }
         }
 
@@ -199,7 +194,7 @@ namespace MyPetFriend.UI.Pets
             var vp = ImGui.GetMainViewport();
             var groundY = vp.WorkSize.Y - 150;
             var position = new Vector2(_horizontal, groundY);
-            var petSize = new Vector2(current.FrameHeight, current.FrameWidth);
+            var petSize = new Vector2(current.FrameWidth, current.FrameHeight);
 
             AddOrGetImagePointer(path, false, out var texture, out _, out _);
             ImGui.GetBackgroundDrawList().AddImage(texture, position, position + petSize, uv0, uv1);

@@ -33,8 +33,8 @@ namespace MyPetFriend
 
         private static void ConfigurePetGui(this IServiceCollection services)
         {
-            services.AddTransient<MainGui>();
-            services.AddTransient<PetGui>();
+            services.AddSingleton<MainGui>();
+            services.AddSingleton<PetGui>();
         }
 
         private static void ConfigureServices(this IServiceCollection services)

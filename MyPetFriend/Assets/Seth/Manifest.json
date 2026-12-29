@@ -1,0 +1,54 @@
+﻿{
+  "petName": "Seth",
+  "speaks": [
+    "Olá, eu sou o Seth, seu amigo virtual! Estou aqui para te fazer companhia e trazer alegria ao seu dia. Vamos brincar e explorar juntos!"
+  ],
+  "sprites": [
+    {
+      "state": "idle", // Default and Required
+      "sheet": "SethIdle.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frameCount": 8,
+      "frameDuration": 70,
+      "limitMin": 5, // Minimum time this state
+      "limitMax": 10, // Maximum time this state
+      "pivot": {
+        "x": 64,
+        "y": 116
+      }
+      // Idle is not especified Recurrence Percentage
+    },
+    {
+      "state": "walk",
+      "sheet": "SethWalk.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frameCount": 8,
+      "frameDuration": 100,
+      "limitMin": 10,
+      "limitMax": 25,
+      "speed": 60, // Pixel Per Seconds
+      "pivot": {
+        "x": 64,
+        "y": 116
+      },
+      "recurrencePercentage": 0.7 // Percentage of recurrence for this state to be selected when changing states
+    },
+    {
+      "state": "sit",
+      "sheet": "SethSit.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frameCount": 8,
+      "frameDuration": 100,
+      "limitMin": 5,
+      "limitMax": 8,
+      "pivot": {
+        "x": 64,
+        "y": 116
+      },
+      "recurrencePercentage": 0.3
+    }
+  ]
+}
