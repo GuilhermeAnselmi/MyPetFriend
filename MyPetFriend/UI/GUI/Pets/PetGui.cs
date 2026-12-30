@@ -13,7 +13,6 @@ namespace MyPetFriend.UI.GUI.Pets
     internal sealed class PetGui
     {
         private readonly IPetsService _petsService;
-        private readonly IWindowService _windowService;
         private IRendererContext _renderer;
 
         private PetModel _pet;
@@ -28,13 +27,13 @@ namespace MyPetFriend.UI.GUI.Pets
 
         private float _horizontal = 0;
 
-        public PetGui(IPetsService petsService, IWindowService windowService)
+        public PetGui(IPetsService petsService)
         {
             _petsService = petsService;
-            _windowService = windowService;
+            ;
 
             var pets = _petsService.GetPets();
-            _petsService.LoadPet(pets.Last());
+            _petsService.LoadPet(pets.First());
         }
 
         public void Update(IRendererContext renderer)

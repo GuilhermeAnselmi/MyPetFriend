@@ -9,8 +9,8 @@ using MyPetFriend.Service.Services.Pets;
 using MyPetFriend.Service.Services.Window;
 using MyPetFriend.UI;
 using MyPetFriend.UI.GUI;
-using MyPetFriend.UI.GUI;
 using MyPetFriend.UI.GUI.Pets;
+using MyPetFriend.UI.GUI.Menu;
 
 namespace MyPetFriend
 {
@@ -35,6 +35,9 @@ namespace MyPetFriend
         private static void ConfigureGui(this IServiceCollection services)
         {
             services.AddSingleton<MainGui>();
+
+            services.AddSingleton<MainMenuGui>();
+
             services.AddSingleton<PetGui>();
         }
 
