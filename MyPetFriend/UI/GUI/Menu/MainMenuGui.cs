@@ -97,7 +97,7 @@ namespace MyPetFriend.UI.GUI.Menu
             ImGui.Text("Configurations");
             Separator();
 
-            ImGui.Checkbox("Is Top Most###DefineTopMost", ref _isTopMost);
+            ImGui.Checkbox("Pet in Top Most###DefineTopMost", ref _isTopMost);
 
             ImGui.End();
         }

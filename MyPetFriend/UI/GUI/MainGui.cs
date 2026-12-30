@@ -51,18 +51,19 @@ namespace MyPetFriend.UI.GUI
                 return;
             }
 
-            if (_mainMenu.Opened != _mainMenuOpened)
+            if (_mainMenu.IsTopMost != _mainMenuIsTopMost && !_mainMenu.Opened)
+            {
+                _windowService.DefineTopMost(window.Handle, _mainMenu.IsTopMost);
+                _mainMenuIsTopMost = _mainMenu.IsTopMost;
+            }
+
+            if (_mainMenu.Opened != _mainMenuOpened && !_mainMenu.IsTopMost)
             {
                 _windowService.DefineTopMost(window.Handle, _mainMenu.Opened);
                 _mainMenuOpened = _mainMenu.Opened;
             }
 
-            // Revising... BUG
-            if (_mainMenu.IsTopMost != _mainMenuIsTopMost)
-            {
-                _windowService.DefineTopMost(window.Handle, _mainMenu.IsTopMost);
-                _mainMenuIsTopMost = _mainMenu.IsTopMost;
-            }
+            
 
             _mainMenu.Update();
 
