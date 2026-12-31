@@ -1,16 +1,18 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using MyPetFriend.Domain.Interfaces.External;
+using MyPetFriend.Domain.Interfaces.Services.Config;
 using MyPetFriend.Domain.Interfaces.Services.Pets;
 using MyPetFriend.Domain.Interfaces.Services.Window;
 using MyPetFriend.Infrastructure.External;
 using MyPetFriend.Service.Background;
+using MyPetFriend.Service.Services.Config;
 using MyPetFriend.Service.Services.Pets;
 using MyPetFriend.Service.Services.Window;
 using MyPetFriend.UI;
 using MyPetFriend.UI.GUI;
-using MyPetFriend.UI.GUI.Pets;
 using MyPetFriend.UI.GUI.Menu;
+using MyPetFriend.UI.GUI.Pets;
 
 namespace MyPetFriend
 {
@@ -49,6 +51,7 @@ namespace MyPetFriend
                 return new PetsService(petsPath);
             });
             services.AddSingleton<IWindowService, WindowService>();
+            services.AddSingleton<IConfigService, ConfigService>();
         }
 
         private static void ConfigureInfrastructure(this IServiceCollection services)
